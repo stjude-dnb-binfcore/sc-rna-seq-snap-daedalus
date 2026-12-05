@@ -22,6 +22,12 @@ bin-release/
 .DS_Store
 */.DS_Store
 
+# Local Apptainer/Singularity pull cache (large binaries; machine-specific)
+.apptainer-cache/
+
+# Local Sprocket binary install (e.g. unpacked from upstream tarball)
+.sprocket-bin/
+
 # Sprocket unit test execution artifacts
 test/runs/
 
