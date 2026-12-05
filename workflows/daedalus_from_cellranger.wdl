@@ -159,7 +159,7 @@ workflow daedalus_from_cellranger {
         call required.run_upstream as upstream after write_cellranger_summary {
             daedalus_root = project_root,
             container_image = downstream_container,
-            notify_email = notify_email,
+            notify_email,
             cpu = estimate_downstream_resources.resources.upstream_cpu,
             memory_gb = estimate_downstream_resources.resources.upstream_memory_gb,
             future_globals_gib = estimate_downstream_resources.resources.upstream_future_globals_gib,
@@ -169,7 +169,7 @@ workflow daedalus_from_cellranger {
         call optional.run_integrative as integrative after upstream {
             daedalus_root = project_root,
             container_image = downstream_container,
-            notify_email = notify_email,
+            notify_email,
             cpu = estimate_downstream_resources.resources.integrative_cpu,
             memory_gb = estimate_downstream_resources.resources.integrative_memory_gb,
             future_globals_gib = estimate_downstream_resources.resources.integrative_future_globals_gib,
@@ -180,7 +180,7 @@ workflow daedalus_from_cellranger {
         call required.run_cluster as cluster after upstream after integrative {
             daedalus_root = project_root,
             container_image = downstream_container,
-            notify_email = notify_email,
+            notify_email,
             cpu = estimate_downstream_resources.resources.cluster_cpu,
             memory_gb = estimate_downstream_resources.resources.cluster_memory_gb,
             future_globals_gib = estimate_downstream_resources.resources.cluster_future_globals_gib,
@@ -191,7 +191,7 @@ workflow daedalus_from_cellranger {
         call optional.run_contamination_removal as contamination_removal after cluster {
             daedalus_root = project_root,
             container_image = downstream_container,
-            notify_email = notify_email,
+            notify_email,
             cpu = estimate_downstream_resources.resources.contamination_cpu,
             memory_gb = estimate_downstream_resources.resources.contamination_memory_gb,
             future_globals_gib = estimate_downstream_resources.resources.contamination_future_globals_gib,
@@ -202,7 +202,7 @@ workflow daedalus_from_cellranger {
         call required.run_cell_types as cell_types after cluster after contamination_removal {
             daedalus_root = project_root,
             container_image = downstream_container,
-            notify_email = notify_email,
+            notify_email,
             cpu = estimate_downstream_resources.resources.cell_types_cpu,
             memory_gb = estimate_downstream_resources.resources.cell_types_memory_gb,
         }
@@ -212,7 +212,7 @@ workflow daedalus_from_cellranger {
         call required.run_rshiny as rshiny after cell_types {
             daedalus_root = project_root,
             container_image = downstream_container,
-            notify_email = notify_email,
+            notify_email,
             cpu = estimate_downstream_resources.resources.rshiny_cpu,
             memory_gb = estimate_downstream_resources.resources.rshiny_memory_gb,
         }
@@ -222,7 +222,7 @@ workflow daedalus_from_cellranger {
         call optional.run_clone_phylogeny as clone_phylogeny after cell_types {
             daedalus_root = project_root,
             container_image = downstream_container,
-            notify_email = notify_email,
+            notify_email,
             cpu = estimate_downstream_resources.resources.clone_phylogeny_cpu,
             memory_gb = estimate_downstream_resources.resources.clone_phylogeny_memory_gb,
         }
@@ -232,7 +232,7 @@ workflow daedalus_from_cellranger {
         call optional.run_de_go as de_go after cell_types {
             daedalus_root = project_root,
             container_image = downstream_container,
-            notify_email = notify_email,
+            notify_email,
             cpu = estimate_downstream_resources.resources.de_go_cpu,
             memory_gb = estimate_downstream_resources.resources.de_go_memory_gb,
             future_globals_gib = estimate_downstream_resources.resources.de_go_future_globals_gib,
@@ -244,7 +244,7 @@ workflow daedalus_from_cellranger {
             after cluster after contamination_removal after cell_types after rshiny {
             daedalus_root = project_root,
             container_image = downstream_container,
-            notify_email = notify_email,
+            notify_email,
             cpu = estimate_downstream_resources.resources.project_updates_cpu,
             memory_gb = estimate_downstream_resources.resources.project_updates_memory_gb,
         }
